@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบจัดการข้อมูลการโอนเงิน - การรถไฟแห่งประเทศไทย</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.4.19/dist/full.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <style>
+        * { font-family: 'Sarabun', sans-serif; }
+        
+        body { 
+            background: #f5f7fa;
+            min-height: 100vh; 
+        }
+        
+        .glass { 
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-radius: 12px;
+        }
+        
+        .stat-card { 
+            background: white;
+            border-left: 4px solid #3b82f6;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            transform: translateY(-2px);
+        }
+        
+        .stat-card.success { border-left-color: #10b981; }
+        .stat-card.warning { border-left-color: #f59e0b; }
+        .stat-card.info { border-left-color: #6366f1; }
+        
+        .navbar-custom {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .btn-custom {
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-custom:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .table-custom {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .table-custom thead {
+            background: #f9fafb;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        .table-custom tbody tr {
+            border-bottom: 1px solid #f3f4f6;
+            transition: background 0.2s ease;
+        }
+        
+        .table-custom tbody tr:hover {
+            background: #f9fafb;
+        }
+        
+        .badge-custom {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .input-custom {
+            border: 1.5px solid #e5e7eb;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .input-custom:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .modal-custom .modal-box {
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #f3f4f6;
+            background: #fafbfc;
+        }
+        
+        .login-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="font-sarabun">
+    
+    <!-- Login Page -->
+    <div id="loginPage" class="min-h-screen flex items-center justify-center p-4">
+        <div class="card w-full max-w-md login-card">
+            <div class="card-body p-8">
+                <div class="text-center mb-8">
+                    <div class="inline-block p-4 bg-blue-50 rounded-full mb-4">
+                        <i class="fas fa-train text-5xl text-blue-600"></i>
+                    </div>
+                    <h1 class="text-3xl font-bold text-gray-800">การรถไฟแห่งประเทศไทย</h1>
+                    <p class="text-base text-gray-500 mt-2">ระบบจัดการข้อมูลการโอนเงิน</p>
+                </div>
+                
+                <form id="loginForm" class="space-y-4">
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold"><i class="fas fa-user mr-2"></i>ชื่อผู้ใช้</span></label>
+                        <input type="text" id="username" class="input input-bordered" required />
+                    </div>
+                    
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold"><i class="fas fa-lock mr-2"></i>รหัสผ่าน</span></label>
+                        <input type="password" id="password" class="input input-bordered" required />
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-full">
+                        <i class="fas fa-sign-in-alt mr-2"></i>เข้าสู่ระบบ
+                    </button>
+                </form>
+                
+                <div class="divider">ข้อมูลทดสอบ</div>
+                <div class="bg-blue-50 rounded p-3 text-sm space-y-1">
+                    <p><strong>Admin:</strong> admin / admin123</p>
+                    <p><strong>โรงพยาบาล:</strong> rama_user / rama123</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboardPage" class="hidden min-h-screen">
+        <!-- Navbar -->
+        <div class="navbar navbar-custom sticky top-0 z-50">
+            <div class="flex-1">
+                <a class="btn btn-ghost text-xl text-gray-800 font-bold">
+                    <i class="fas fa-train mr-2 text-blue-600"></i>
+                    การรถไฟแห่งประเทศไทย
+                </a>
+            </div>
+            <div class="flex-none gap-2">
+                <span id="userInfo" class="mr-4 text-gray-700 font-medium"></span>
+                <button onclick="logout()" class="btn btn-ghost btn-sm text-gray-700">
+                    <i class="fas fa-sign-out-alt mr-2"></i>ออกจากระบบ
+                </button>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="container mx-auto p-6">
+            <!-- Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="stat-card rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="text-sm text-gray-500 font-medium">รายการทั้งหมด</div>
+                        <i class="fas fa-list text-2xl text-blue-500"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-gray-800" id="totalTransactions">0</div>
+                    <div class="text-xs text-gray-500 mt-1">รายการโอนเงิน</div>
+                </div>
+                <div class="stat-card success rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="text-sm text-gray-500 font-medium">สำเร็จ</div>
+                        <i class="fas fa-check-circle text-2xl text-green-500"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-gray-800" id="completedTransactions">0</div>
+                    <div class="text-xs text-gray-500 mt-1">รายการสำเร็จ</div>
+                </div>
+                <div class="stat-card warning rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="text-sm text-gray-500 font-medium">รอดำเนินการ</div>
+                        <i class="fas fa-clock text-2xl text-amber-500"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-gray-800" id="pendingTransactions">0</div>
+                    <div class="text-xs text-gray-500 mt-1">รายการรอดำเนินการ</div>
+                </div>
+                <div class="stat-card info rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="text-sm text-gray-500 font-medium">ยอดรวม</div>
+                        <i class="fas fa-money-bill-wave text-2xl text-indigo-500"></i>
+                    </div>
+                    <div class="text-2xl font-bold text-gray-800" id="totalAmount">0</div>
+                    <div class="text-xs text-gray-500 mt-1">บาท</div>
+                </div>
+            </div>
+
+            <!-- Admin Controls -->
+            <div id="adminControls" class="hidden mb-6">
+                <div class="glass rounded-lg p-4">
+                    <div class="flex gap-2 flex-wrap">
+                        <button onclick="showAddModal()" class="btn btn-primary">
+                            <i class="fas fa-plus mr-2"></i>เพิ่มรายการโอนเงิน
+                        </button>
+                        <button onclick="showManageHospitalsModal()" class="btn btn-secondary">
+                            <i class="fas fa-hospital mr-2"></i>จัดการโรงพยาบาล
+                        </button>
+                        <button onclick="showManageUsersModal()" class="btn btn-accent">
+                            <i class="fas fa-users mr-2"></i>จัดการผู้ใช้
+                        </button>
+                        <button onclick="exportData()" class="btn btn-success">
+                            <i class="fas fa-file-export mr-2"></i>Export ข้อมูล
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="glass rounded-lg p-4 mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">วันที่เริ่มต้น</span></label>
+                        <input type="date" id="startDate" class="input input-bordered" />
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">วันที่สิ้นสุด</span></label>
+                        <input type="date" id="endDate" class="input input-bordered" />
+                    </div>
+                    <div class="form-control">
+                        <label class="label opacity-0">.</label>
+                        <button onclick="filterTransactions()" class="btn btn-primary">
+                            <i class="fas fa-search mr-2"></i>ค้นหา
+                        </button>
+                    </div>
+                    <div class="form-control">
+                        <label class="label opacity-0">.</label>
+                        <button onclick="loadTransactions()" class="btn btn-ghost">
+                            <i class="fas fa-redo mr-2"></i>รีเซ็ต
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="glass rounded-lg p-6">
+                <h2 class="text-2xl font-bold mb-4"><i class="fas fa-table mr-2"></i>รายการโอนเงิน</h2>
+                <div class="overflow-x-auto">
+                    <table class="table w-full">
+                        <thead>
+                            <tr>
+                                <th>เลขที่</th>
+                                <th>โรงพยาบาล</th>
+                                <th>จำนวนเงิน</th>
+                                <th>วันที่โอน</th>
+                                <th>สถานะ</th>
+                                <th>การดำเนินการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTable">
+                            <tr><td colspan="6" class="text-center">กำลังโหลด...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Transaction Modal -->
+    <dialog id="addModal" class="modal">
+        <div class="modal-box w-11/12 max-w-2xl">
+            <h3 class="font-bold text-lg mb-4">เพิ่มรายการโอนเงิน</h3>
+            <form id="addForm" class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">เลขที่การโอน</span></label>
+                        <input type="text" name="transactionNumber" class="input input-bordered" required />
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">โรงพยาบาล</span></label>
+                        <select name="hospitalCode" class="select select-bordered" required>
+                            <option value="">เลือกโรงพยาบาล</option>
+                        </select>
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">จำนวนเงิน (บาท)</span></label>
+                        <input type="number" name="amount" class="input input-bordered" required />
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">วันที่โอน</span></label>
+                        <input type="date" name="transferDate" class="input input-bordered" required />
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">สถานะ</span></label>
+                        <select name="status" class="select select-bordered" required>
+                            <option value="PENDING">รอดำเนินการ</option>
+                            <option value="COMPLETED">สำเร็จ</option>
+                        </select>
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">เลขที่อ้างอิง</span></label>
+                        <input type="text" name="referenceNumber" class="input input-bordered" />
+                    </div>
+                </div>
+                <div class="form-control">
+                    <label class="label"><span class="label-text">รายละเอียด</span></label>
+                    <textarea name="description" class="textarea textarea-bordered" rows="3"></textarea>
+                </div>
+                <div class="modal-action">
+                    <button type="button" onclick="closeModal('addModal')" class="btn">ยกเลิก</button>
+                    <button type="submit" class="btn btn-primary">บันทึก</button>
+                </div>
+            </form>
+        </div>
+        <form method="dialog" class="modal-backdrop"><button>close</button></form>
+    </dialog>
+
+    <!-- Upload Modal -->
+    <dialog id="uploadModal" class="modal">
+        <div class="modal-box">
+            <h3 class="font-bold text-lg mb-4">อัพโหลดหลักฐาน</h3>
+            <form id="uploadForm" class="space-y-4">
+                <input type="hidden" id="uploadTransactionNumber" />
+                <input type="hidden" id="uploadHospitalCode" />
+                <div class="form-control">
+                    <label class="label"><span class="label-text">เลือกไฟล์</span></label>
+                    <input type="file" name="file" class="file-input file-input-bordered" accept=".pdf,.jpg,.jpeg,.png" required />
+                </div>
+                <div class="form-control">
+                    <label class="label"><span class="label-text">คำอธิบาย</span></label>
+                    <textarea name="description" class="textarea textarea-bordered" rows="2"></textarea>
+                </div>
+                <div class="modal-action">
+                    <button type="button" onclick="closeModal('uploadModal')" class="btn">ยกเลิก</button>
+                    <button type="submit" class="btn btn-primary">อัพโหลด</button>
+                </div>
+            </form>
+        </div>
+        <form method="dialog" class="modal-backdrop"><button>close</button></form>
+    </dialog>
+
+    <!-- Manage Hospitals Modal -->
+    <dialog id="hospitalsModal" class="modal">
+        <div class="modal-box w-11/12 max-w-5xl">
+            <h3 class="font-bold text-lg mb-4"><i class="fas fa-hospital mr-2"></i>จัดการโรงพยาบาล</h3>
+            
+            <!-- Add Hospital Form -->
+            <div class="mb-4">
+                <button onclick="toggleAddHospitalForm()" class="btn btn-primary btn-sm">
+                    <i class="fas fa-plus mr-2"></i>เพิ่มโรงพยาบาล
+                </button>
+            </div>
+            
+            <div id="addHospitalForm" class="hidden mb-6 p-4 bg-base-200 rounded-lg">
+                <form id="hospitalForm" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="form-control">
+                            <label class="label"><span class="label-text">รหัสโรงพยาบาล *</span></label>
+                            <input type="text" name="code" class="input input-bordered input-sm" required />
+                        </div>
+                        <div class="form-control">
+                            <label class="label"><span class="label-text">ชื่อโรงพยาบาล *</span></label>
+                            <input type="text" name="name" class="input input-bordered input-sm" required />
+                        </div>
+                        <div class="form-control">
+                            <label class="label"><span class="label-text">จังหวัด *</span></label>
+                            <input type="text" name="province" class="input input-bordered input-sm" required />
+                        </div>
+                        <div class="form-control">
+                            <label class="label"><span class="label-text">เบอร์โทร</span></label>
+                            <input type="text" name="phoneNumber" class="input input-bordered input-sm" />
+                        </div>
+                        <div class="form-control">
+                            <label class="label"><span class="label-text">อีเมล</span></label>
+                            <input type="email" name="email" class="input input-bordered input-sm" />
+                        </div>
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">ที่อยู่</span></label>
+                        <textarea name="address" class="textarea textarea-bordered" rows="2"></textarea>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="submit" class="btn btn-primary btn-sm">บันทึก</button>
+                        <button type="button" onclick="toggleAddHospitalForm()" class="btn btn-ghost btn-sm">ยกเลิก</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Hospitals List -->
+            <div class="overflow-x-auto">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>รหัส</th>
+                            <th>ชื่อโรงพยาบาล</th>
+                            <th>จังหวัด</th>
+                            <th>เบอร์โทร</th>
+                            <th>สถานะ</th>
+                            <th>จัดการ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="hospitalsList">
+                        <tr><td colspan="6" class="text-center">กำลังโหลด...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="modal-action">
+                <button onclick="closeModal('hospitalsModal')" class="btn">ปิด</button>
+            </div>
+        </div>
+        <form method="dialog" class="modal-backdrop"><button>close</button></form>
+    </dialog>
+
+    <!-- Manage Users Modal -->
+    <dialog id="usersModal" class="modal">
+        <div class="modal-box w-11/12 max-w-5xl">
+            <h3 class="font-bold text-lg mb-4"><i class="fas fa-users mr-2"></i>จัดการผู้ใช้</h3>
+            
+            <!-- Add User Form -->
+            <div class="mb-4">
+                <button onclick="toggleAddUserForm()" class="btn btn-primary btn-sm">
+                    <i class="fas fa-user-plus mr-2"></i>เพิ่มผู้ใช้
+                </button>
+            </div>
+            
+            <div id="addUserForm" class="hidden mb-6 p-4 bg-base-200 rounded-lg">
+                <form id="userForm" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="form-control">
+                            <label class="label"><span class="label-text">Username *</span></label>
+                            <input type="text" name="username" class="input input-bordered input-sm" required />
+                        </div>
+                        <div class="form-control">
+                            <label class="label"><span class="label-text">Password *</span></label>
+                            <input type="password" name="password" class="input input-bordered input-sm" required />
+                        </div>
+                        <div class="form-control">
+                            <label class="label"><span class="label-text">ชื่อ-นามสกุล *</span></label>
+                            <input type="text" name="fullName" class="input input-bordered input-sm" required />
+                        </div>
+                        <div class="form-control">
+                            <label class="label"><span class="label-text">อีเมล</span></label>
+                            <input type="email" name="email" class="input input-bordered input-sm" />
+                        </div>
+                        <div class="form-control">
+                            <label class="label"><span class="label-text">บทบาท *</span></label>
+                            <select name="role" class="select select-bordered select-sm" required onchange="toggleHospitalSelect(this)">
+                                <option value="">เลือกบทบาท</option>
+                                <option value="ADMIN">Admin</option>
+                                <option value="HOSPITAL_USER">Hospital User</option>
+                            </select>
+                        </div>
+                        <div class="form-control" id="hospitalSelectDiv" style="display:none;">
+                            <label class="label"><span class="label-text">โรงพยาบาล</span></label>
+                            <select name="hospitalCode" class="select select-bordered select-sm" id="userHospitalSelect">
+                                <option value="">เลือกโรงพยาบาล</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="submit" class="btn btn-primary btn-sm">บันทึก</button>
+                        <button type="button" onclick="toggleAddUserForm()" class="btn btn-ghost btn-sm">ยกเลิก</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Users List -->
+            <div class="overflow-x-auto">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>ชื่อ-นามสกุล</th>
+                            <th>บทบาท</th>
+                            <th>โรงพยาบาล</th>
+                            <th>สถานะ</th>
+                            <th>จัดการ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersList">
+                        <tr><td colspan="6" class="text-center">กำลังโหลด...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="modal-action">
+                <button onclick="closeModal('usersModal')" class="btn">ปิด</button>
+            </div>
+        </div>
+        <form method="dialog" class="modal-backdrop"><button>close</button></form>
+    </dialog>
+
+    <script src="app.js"></script>
+</body>
+</html>
