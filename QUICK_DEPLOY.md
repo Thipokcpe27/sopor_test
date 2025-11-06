@@ -1,34 +1,34 @@
 # ⚡ Quick Deploy Guide
 
-## 🚀 Deploy ไปยัง Render.com ใน 5 นาที
+## 🚀 Deploy ไปยัง Railway.app ใน 3 นาที (แนะนำ!)
 
-### 1. Push ขึ้น GitHub
-```bash
-cd e:/sorpor
-git init
-git add .
-git commit -m "Initial commit"
-git remote add origin https://github.com/YOUR_USERNAME/railway-transfer-system.git
-git push -u origin main
+### 1. ✅ Push ขึ้น GitHub แล้ว
+```
+https://github.com/Thipokcpe27/sopor_test.git
 ```
 
-### 2. Deploy บน Render
-1. ไปที่ https://render.com/
-2. Sign up ด้วย GitHub
-3. คลิก **New +** → **Web Service**
-4. เลือก Repository: `railway-transfer-system`
-5. ตั้งค่า:
-   - **Build Command**: `npm install`
-   - **Start Command**: `npm start`
-6. เพิ่ม **Disk**:
-   - Name: `data`
-   - Mount Path: `/opt/render/project/src/data`
-   - Size: 1 GB
-7. คลิก **Create Web Service**
+### 2. Deploy บน Railway.app
+
+#### 2.1 Login
+1. ไปที่ https://railway.app/
+2. คลิก **Login**
+3. เลือก **Login with GitHub**
+
+#### 2.2 Deploy
+1. คลิก **New Project**
+2. เลือก **Deploy from GitHub repo**
+3. เลือก Repository: **sopor_test**
+4. คลิก **Deploy Now**
+
+#### 2.3 Generate Domain
+1. รอ Deploy เสร็จ (1-2 นาที)
+2. คลิกที่ **Settings**
+3. ไปที่ **Networking**
+4. คลิก **Generate Domain**
 
 ### 3. เสร็จแล้ว! 🎉
 
-URL: `https://railway-transfer-system.onrender.com`
+URL: `https://sopor-test-production.up.railway.app`
 
 **Login:**
 - Admin: `admin` / `admin123`
@@ -38,9 +38,10 @@ URL: `https://railway-transfer-system.onrender.com`
 
 ## 📝 หมายเหตุ
 
-- ✅ Free Tier ใช้ได้ฟรี
-- ⚠️ หยุดทำงานเมื่อไม่มีคนใช้ 15 นาที
-- ⚠️ รอ 30 วินาทีตอนเปิดครั้งแรก
-- ✅ ข้อมูลไม่หาย (มี Persistent Disk)
+- ✅ **ฟรี $5/เดือน** (เครดิต)
+- ✅ ทำงาน 24/7
+- ✅ เขียนไฟล์ได้ (ไม่ต้องซื้อ Disk)
+- ✅ Deploy อัตโนมัติจาก GitHub
+- ✅ ข้อมูลไม่หาย
 
-**Happy Deploying! 🚀**
+**Railway ดีกว่า Render สำหรับระบบนี้!** 🚀
